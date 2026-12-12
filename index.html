@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Portfolio of Kamesuwaran A — AI Engineer and Technology Entrepreneur. Explore projects in AI, software, and technology.">
+  <title>Kamesuwaran A — AI Engineer & Technology Entrepreneur</title>
+  <style>
+    :root {
+      --bg: #090909; --panel: #111111; --panel-2: #171717; --text: #f5f5f5;
+      --muted: #a1a1a1; --line: rgba(255,255,255,.12); --accent: #d7d7d7;
+      --max: 1160px; --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      line-height: 1.6; letter-spacing: -.015em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .nav-shell { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(9,9,9,.78); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
+    .brand span { color: #858585; }
+    .nav-links { display: flex; gap: 26px; align-items: center; color: #c3c3c3; font-size: 13px; }
+    .nav-links a:hover, .text-link:hover { color: white; }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 12px 18px; font-size: 13px; font-weight: 650; transition: transform .2s, background .2s; }
+    .nav-cta, .button.primary { background: #f2f2f2; color: #080808; }
+    .button.secondary { border: 1px solid var(--line); color: white; background: rgba(255,255,255,.035); }
+    .button:hover, .nav-cta:hover { transform: translateY(-2px); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); color: white; border-radius: 50%; width: 42px; height: 42px; }
+    .hero { padding: 112px 0 92px; position: relative; overflow: hidden; isolation:isolate; }
+    .hero:before { content:""; position:absolute; inset:0; z-index:-2; background:
+      linear-gradient(90deg, rgba(7,7,7,.99) 0%, rgba(7,7,7,.94) 36%, rgba(7,7,7,.56) 62%, rgba(7,7,7,.18) 100%),
+      linear-gradient(0deg, #090909 0%, rgba(9,9,9,.04) 30%, rgba(9,9,9,.18) 100%),
+      url("assets/kamesuwaran-photo-new.jpg") right center / auto 108% no-repeat;
+      background-color:#090909; }
+    .hero:after { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at 78% 38%, rgba(255,255,255,.08), transparent 34%); pointer-events:none; }
+    .hero > * { position:relative; z-index:1; }
+    .eyebrow { color: #aaa; text-transform: uppercase; letter-spacing: .19em; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .eyebrow:before { content:""; width: 22px; height: 1px; background: #777; }
+    h1 { font-size: clamp(48px, 8vw, 92px); line-height: .99; letter-spacing: -.075em; max-width: 690px; margin: 24px 0; font-weight: 650; }
+    h1 .soft { color: #777; }
+    .hero-copy { max-width: 540px; color: #b5b5b5; font-size: clamp(16px, 2vw, 19px); line-height: 1.75; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); color: #9b9b9b; font-size: 12px; }
+    .hero-meta strong { display: block; color: #eee; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 38px; }
+    .section-kicker { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+    h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -.06em; margin: 10px 0 0; font-weight: 620; }
+    .section-intro { color: var(--muted); max-width: 430px; font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+    .about-text { color: #bdbdbd; font-size: 17px; line-height: 1.9; margin: 0; }
+    .about-text strong { color: white; font-weight: 600; }
+    .profile-card { background: linear-gradient(145deg, #191919, #0e0e0e); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+    .avatar { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: #eee; color: #111; font-size: 25px; font-weight: 750; letter-spacing: -.06em; }
+    .profile-card .name { font-size: 24px; font-weight: 650; letter-spacing: -.05em; margin-top: 24px; }
+    .profile-card .role { color: #aaa; font-size: 13px; }
+    .profile-bottom { display:flex; justify-content:space-between; gap:15px; color:#999; font-size:12px; margin-top:30px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill-card { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 22px; min-height: 158px; }
+    .skill-card .number { color: #777; font-size: 11px; }
+    .skill-card h3 { font-size: 17px; letter-spacing: -.035em; margin: 25px 0 7px; }
+    .skill-card p { color: #999; font-size: 12px; margin: 0; line-height: 1.6; }
+    .project-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .project { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--panel); display:flex; flex-direction:column; min-height: 360px; }
+    .project-art { min-height: 190px; padding: 18px; background: #101010; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .project-art img { width:100%; height:190px; object-fit:contain; display:block; }
+    .project-art.photo-art img { object-fit:cover; }
+    .project-art .art-label { position:absolute; left:18px; bottom:14px; border:1px solid rgba(255,255,255,.24); background:rgba(0,0,0,.62); backdrop-filter:blur(8px); border-radius:99px; padding:6px 10px; color:#eee; font-size:10px; text-transform:uppercase; letter-spacing:.12em; }
+    .project-art .symbol { font-size: 42px; font-weight: 700; letter-spacing: -.08em; color: #eee; }
+    .project-art .tag { border:1px solid rgba(255,255,255,.2); border-radius:99px; padding:6px 10px; color:#ccc; font-size:10px; text-transform:uppercase; letter-spacing:.12em; }
+    .project-body { padding: 24px; display:flex; flex-direction:column; flex:1; }
+    .project-body h3 { margin:0 0 10px; font-size:21px; letter-spacing:-.045em; }
+    .project-body p { color:#a7a7a7; font-size:13px; line-height:1.75; margin:0 0 20px; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; }
+    .chip { font-size:10px; color:#c5c5c5; border:1px solid var(--line); border-radius:99px; padding:5px 9px; }
+    .project-link { display:inline-flex; margin-top:19px; color:#eee; font-size:12px; font-weight:650; }
+    .timeline { border-top:1px solid var(--line); }
+    .timeline-row { display:grid; grid-template-columns: 180px 1fr; gap:30px; padding:25px 0; border-bottom:1px solid var(--line); }
+    .timeline-date { color:#888; font-size:12px; }
+    .timeline-row h3 { font-size:18px; margin:0 0 5px; letter-spacing:-.035em; }
+    .timeline-row p { color:#999; font-size:13px; margin:0; }
+    .values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .value { padding:22px; border:1px solid var(--line); border-radius:18px; background:#101010; }
+    .value h3 { font-size:15px; margin:0 0 8px; }
+    .value p { color:#929292; font-size:12px; margin:0; }
+    .contact-panel { border:1px solid var(--line); border-radius:28px; padding: clamp(28px, 6vw, 60px); background: radial-gradient(circle at 100% 0%, #242424, transparent 45%), #101010; }
+    .contact-panel h2 { max-width:700px; }
+    .contact-panel p { color:#aaa; max-width:560px; margin:18px 0 28px; }
+    .contact-links { display:flex; flex-wrap:wrap; gap:11px; }
+    footer { padding:28px 0 38px; display:flex; justify-content:space-between; gap:20px; color:#777; font-size:11px; }
+    .text-link { color:#ddd; border-bottom:1px solid #555; padding-bottom:2px; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    .nav-links a { transition: color .25s ease, opacity .25s ease; }
+    .hero .eyebrow, .hero h1, .hero-copy, .hero-actions, .hero-meta { animation: rise-in .85s cubic-bezier(.2,.75,.25,1) both; }
+    .hero h1 { animation-delay:.08s; }
+    .hero-copy { animation-delay:.16s; }
+    .hero-actions { animation-delay:.23s; }
+    .hero-meta { animation-delay:.31s; }
+    @keyframes rise-in { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+    .project, .skill-card, .value, .profile-card { transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, background .35s ease, box-shadow .35s ease; }
+    .project:hover, .skill-card:hover, .value:hover { transform:translateY(-7px); border-color:rgba(255,255,255,.3); box-shadow:0 18px 48px rgba(0,0,0,.24); }
+    .project-art img { transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+    .project:hover .project-art img { transform:scale(1.045); }
+    .tour-card { display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(24px,5vw,64px); align-items:center; padding:clamp(20px,4vw,42px); border:1px solid var(--line); border-radius:28px; background:linear-gradient(145deg,#171717,#0d0d0d); overflow:hidden; }
+    .tour-art { min-height:350px; display:grid; place-items:center; position:relative; border-radius:22px; background:radial-gradient(circle at 50% 48%,#383838 0%,#1a1a1a 42%,#101010 75%); overflow:hidden; }
+    .tour-art img { width:min(100%,440px); position:relative; z-index:1; border-radius:18px; mix-blend-mode:screen; animation:gentle-float 5s ease-in-out infinite; }
+    .tour-orbit { position:absolute; width:78%; aspect-ratio:1; border:1px solid rgba(255,255,255,.14); border-radius:50%; animation:orbit-spin 24s linear infinite; }
+    .orbit-two { width:92%; animation-direction:reverse; animation-duration:32s; border-style:dashed; }
+    @keyframes gentle-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
+    @keyframes orbit-spin { to { transform:rotate(360deg); } }
+    .tour-kicker { color:#aaa; font-size:10px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; }
+    .tour-copy h3 { font-size:clamp(28px,4vw,42px); letter-spacing:-.055em; margin:10px 0; }
+    .tour-copy > p { color:#aaa; font-size:14px; line-height:1.8; }
+    .tour-steps { margin:22px 0 24px; display:grid; gap:12px; }
+    .tour-steps > div { display:flex; gap:13px; align-items:flex-start; }
+    .tour-steps span { color:#777; font-size:11px; padding-top:2px; }
+    .tour-steps p { margin:0; color:#999; font-size:12px; line-height:1.65; }
+    .tour-steps strong { color:#eee; }
+    @media(max-width:850px) { .tour-card { grid-template-columns:1fr; } .tour-art { min-height:280px; } }
+
+    /* Corner mascot + speech-bubble portfolio assistant */
+    .guide-assistant { position:fixed; right:18px; bottom:14px; z-index:80; width:410px; height:250px; color:#f7f7f7; font-family:inherit; pointer-events:none; }
+    .guide-panel { position:absolute; right:112px; bottom:82px; width:min(300px,calc(100vw - 150px)); padding:16px 17px 13px; border:1px solid rgba(255,255,255,.20); border-radius:20px 20px 5px 20px; background:rgba(13,13,13,.91); box-shadow:0 16px 55px rgba(0,0,0,.45); backdrop-filter:blur(18px); transform-origin:bottom right; animation:guide-pop .45s cubic-bezier(.2,.8,.2,1) both; pointer-events:auto; }
+    .guide-panel:after { content:""; position:absolute; right:-9px; bottom:20px; width:16px; height:16px; background:rgba(13,13,13,.96); border-right:1px solid rgba(255,255,255,.2); border-bottom:1px solid rgba(255,255,255,.2); transform:rotate(-45deg); }
+    .guide-assistant.minimized .guide-panel { display:none; }
+    .guide-character { position:absolute; right:0; bottom:0; width:148px; height:174px; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; filter:drop-shadow(0 12px 16px rgba(0,0,0,.35)); }
+    .guide-character img { width:100%; height:100%; object-fit:contain; animation:guide-bob 3.2s ease-in-out infinite; transform-origin:bottom center; transition:opacity .2s ease,transform .25s ease; }
+    .guide-content { min-width:0; }
+    .guide-topline { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px; }
+    .guide-status { color:#bcbcbc; font-size:9px; text-transform:uppercase; letter-spacing:.15em; font-weight:750; }
+    .guide-close { border:0; color:#aaa; background:transparent; cursor:pointer; font-size:19px; line-height:1; padding:0 3px; }
+    .guide-content h3 { font-size:15px; letter-spacing:-.035em; margin:0 0 6px; }
+    .guide-message { min-height:58px; margin:0; color:#d0d0d0; font-size:11px; line-height:1.65; }
+    .guide-controls { display:flex; align-items:center; justify-content:space-between; gap:7px; margin-top:10px; }
+    .guide-controls button, .guide-launcher { border:1px solid rgba(255,255,255,.2); background:#f1f1f1; color:#090909; border-radius:999px; cursor:pointer; font:650 10px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:7px 11px; transition:transform .2s,background .2s; }
+    .guide-controls button:hover, .guide-launcher:hover { transform:translateY(-2px); }
+    .guide-controls .guide-step { color:#999; font-size:9px; white-space:nowrap; }
+    .guide-launcher { display:none; position:absolute; right:0; bottom:0; width:76px; height:76px; padding:0; border:0; background:transparent; overflow:visible; filter:drop-shadow(0 8px 14px rgba(0,0,0,.4)); pointer-events:auto; }
+    .guide-assistant.minimized .guide-launcher { display:block; }
+    .guide-launcher img { width:100%; height:100%; object-fit:contain; }
+    .guide-progress { height:2px; background:#333; border-radius:10px; margin-top:10px; overflow:hidden; }
+    .guide-progress span { display:block; width:0; height:100%; background:#eee; transition:width .45s ease; }
+    @keyframes guide-pop { from { opacity:0; transform:translate(8px,12px) scale(.96); } to { opacity:1; transform:translate(0,0) scale(1); } }
+    @keyframes guide-bob { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-7px) rotate(1deg); } }
+    @media(max-width:620px) {
+      .guide-assistant { right:10px; bottom:10px; width:100%; height:205px; }
+      .guide-character { width:105px; height:126px; right:0; }
+      .guide-panel { right:78px; bottom:68px; width:min(280px,calc(100vw - 105px)); padding:12px 13px 10px; border-radius:17px 17px 5px 17px; }
+      .guide-message { min-height:48px; font-size:10px; }
+      .guide-content h3 { font-size:13px; }
+      .guide-controls { margin-top:7px; }
+      .guide-controls button { padding:6px 9px; font-size:9px; }
+      .guide-controls .guide-step { font-size:8px; }
+      .guide-launcher { width:62px; height:62px; }
+    }
+    @media(max-width:390px) {
+      .guide-panel { right:68px; width:calc(100vw - 92px); padding:10px; }
+      .guide-character { width:92px; height:112px; }
+      .guide-message { min-height:44px; font-size:9px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+
+    @media (max-width: 850px) {
+      .skills-grid,.values-grid { grid-template-columns:repeat(2,1fr); }
+      .project-grid { grid-template-columns:1fr 1fr; }
+      .about-grid { grid-template-columns:1fr; gap:28px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width:min(100% - 32px, var(--max)); }
+      nav { min-height:64px; }
+      .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; padding:18px 22px 22px; background:#101010; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px; }
+      .nav-links.open { display:flex; }
+      .nav-cta { display:none; }
+      .hero { padding:82px 0 62px; }
+      .hero:before {
+        background-image:
+          linear-gradient(90deg, rgba(7,7,7,.90), rgba(7,7,7,.62)),
+          linear-gradient(0deg, #090909 0%, rgba(9,9,9,.08) 55%, rgba(9,9,9,.25) 100%),
+          url("assets/kamesuwaran-photo-new.jpg");
+        background-position:center, center, 66% center;
+        background-size:cover, cover, cover;
+      }
+      .hero-meta { margin-top:50px; gap:20px; }
+      section { padding:66px 0; }
+      .section-head { display:block; }
+      .section-intro { margin-top:15px; }
+      .skills-grid,.project-grid,.values-grid { grid-template-columns:1fr; }
+      .project { min-height:330px; }
+      .timeline-row { grid-template-columns:1fr; gap:8px; }
+      footer { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html {scroll-behavior:auto} *,*::before,*::after {transition:none!important; animation:none!important} .reveal {opacity:1; transform:none} }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">KAMESUWARAN<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#zoin">ZOIN</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let’s connect ↗</a>
+    </nav>
+  </div>
+
+  <main>
+    <header class="hero wrap" id="home">
+      <div class="eyebrow">Portfolio · 2026</div>
+      <h1>Building with curiosity.<br><span class="soft">Thinking beyond today.</span></h1>
+      <p class="hero-copy">I’m Kamesuwaran — an Information Technology student, aspiring AI engineer, and technology entrepreneur. I enjoy exploring how software and hardware can solve meaningful problems.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">Explore my work <span>↗</span></a>
+        <a class="button secondary" href="mailto:kamesuwaran@gmail.com">Get in touch</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Information Technology</strong>B.Tech · KCET</div>
+        <div><strong>AI & Emerging Tech</strong>Areas of interest</div>
+        <div><strong>Class of 2030</strong>Expected graduation</div>
+      </div>
+    </header>
+
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / About</div><h2>A curious mind,<br>with a builder’s mindset.</h2></div>
+          <p class="section-intro">Learning the fundamentals, experimenting through projects, and steadily developing the skills to create useful technology.</p>
+        </div>
+        <div class="about-grid reveal">
+          <p class="about-text">I’m currently pursuing a <strong>B.Tech in Information Technology</strong> at Kamaraj College of Engineering and Technology. My interests span <strong>artificial intelligence, computer hardware and architecture, and web development</strong>.<br><br>I believe the best way to learn technology is to build, test, improve, and share. My long-term ambition is to create a technology company called <strong>ZOIN</strong> — developing original products and ideas with a focus on thoughtful engineering.</p>
+          <div class="profile-card">
+            <div>
+              <div class="avatar" aria-label="Profile photo placeholder">KA</div>
+              <div class="name">Kamesuwaran A</div>
+              <div class="role">AI Engineer & Technology Entrepreneur</div>
+            </div>
+            <div class="profile-bottom"><span>Virudhunagar, Tamil Nadu, India</span><span>Student · Class of 2030</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Capabilities</div><h2>Tools I’m learning<br>to build with.</h2></div>
+          <p class="section-intro">A growing foundation. I’m continuing to strengthen these skills through coursework, practice, and hands-on projects.</p>
+        </div>
+        <div class="skills-grid reveal">
+          <article class="skill-card"><div class="number">01 — PROGRAMMING</div><h3>C & Python</h3><p>Programming fundamentals, logic building, and problem solving. Python: beginner level.</p></article>
+          <article class="skill-card"><div class="number">02 — WEB</div><h3>HTML</h3><p>Building the structure of clean, accessible web experiences.</p></article>
+          <article class="skill-card"><div class="number">03 — WORKFLOW</div><h3>Git & GitHub</h3><p>Version control, project collaboration, and sharing code.</p></article>
+          <article class="skill-card"><div class="number">04 — EXPLORING</div><h3>AI & Architecture</h3><p>Exploring artificial intelligence, computer hardware, and system design.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Selected work</div><h2>Ideas becoming<br>real projects.</h2></div>
+          <p class="section-intro">A selection of projects and prototypes that reflect my interest in practical problem-solving and emerging technology.</p>
+        </div>
+        <div class="project-grid reveal">
+          <article class="project">
+            <div class="project-art"><img src="assets/spotter-logo.webp" alt="SPOTTER eye logo"><span class="art-label">AI · Safety concept</span></div>
+            <div class="project-body">
+              <h3>SPOTTER</h3>
+              <p>A scam-awareness project concept focused on checking suspicious messages, links, images, and voice content. Its planned direction includes risk scoring and support for scam-related language patterns.</p>
+              <div class="chips"><span class="chip">AI exploration</span><span class="chip">Fraud awareness</span><span class="chip">Web</span></div>
+              <a class="project-link" href="https://github.com/kamesuwaran/Spotter" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art"><img src="assets/lumen-lifi-project.jpeg" alt="LUMEN laser data transmission project poster"><span class="art-label">Hardware · Prototype</span></div>
+            <div class="project-body">
+              <h3>Laser Data Transmission</h3>
+              <p>A prototype exploring how information can be transmitted using light. The demonstration uses a transmitter and a light-sensitive receiver connected to an audio output.</p>
+              <div class="chips"><span class="chip">Optical communication</span><span class="chip">Electronics</span><span class="chip">Prototype</span></div>
+              <span class="project-link">Academic / prototype project</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art"><img src="assets/kcet-estia-smart-canteen.webp" alt="KCET ESTIA Smart Canteen logo"><span class="art-label">Web · Campus idea</span></div>
+            <div class="project-body">
+              <h3>KCET Smart Canteen</h3>
+              <p>A campus canteen app concept aimed at presenting food options and making the canteen experience more organised and convenient.</p>
+              <div class="chips"><span class="chip">Web development</span><span class="chip">UI design</span><span class="chip">Campus project</span></div>
+              <span class="project-link">Project concept</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Education & direction</div><h2>The journey<br>so far.</h2></div>
+          <p class="section-intro">Building a strong base in computing while exploring the fields I hope to contribute to in the future.</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="timeline-row"><div class="timeline-date">2026 — 2030 · EXPECTED</div><div><h3>B.Tech Information Technology</h3><p>Kamaraj College of Engineering and Technology · Undergraduate studies</p></div></div>
+          <div class="timeline-row"><div class="timeline-date">SCHOOL EDUCATION</div><div><h3>KRS · CBSE</h3><p>Completed school education with a foundation for further study in technology.</p></div></div>
+          <div class="timeline-row"><div class="timeline-date">LONG-TERM AMBITION</div><div><h3>Building ZOIN</h3><p>Work towards founding a technology company through learning, experimentation, product development, and real-world experience.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zoin">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">05 / Long-term vision</div><h2>Building towards<br>something bigger.</h2></div>
+          <p class="section-intro">A long-term ambition to create original technology products and build a company through engineering, experimentation, and meaningful problem-solving.</p>
+        </div>
+        <div class="profile-card reveal" style="min-height:230px; flex-direction:row; align-items:center; gap:28px; flex-wrap:wrap;">
+          <img src="assets/zoin-logo.webp" alt="ZOIN brand logo" style="width:min(390px,100%); max-height:130px; object-fit:contain; background:#000; border-radius:12px;">
+          <div style="flex:1; min-width:220px;">
+            <div class="name" style="margin-top:0;">ZOIN</div>
+            <div class="role" style="font-size:14px; line-height:1.8;">My future technology company ambition — a vision I plan to develop through learning, projects, industry experience, and product building.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">06 / Personal strengths</div><h2>How I approach<br>challenges.</h2></div>
+          <p class="section-intro">The habits I aim to bring to learning, teamwork, and every project I take on.</p>
+        </div>
+        <div class="values-grid reveal">
+          <div class="value"><h3>Problem solving</h3><p>Breaking complex challenges into manageable steps.</p></div>
+          <div class="value"><h3>Self learning</h3><p>Taking initiative to explore unfamiliar topics.</p></div>
+          <div class="value"><h3>Creative thinking</h3><p>Looking for fresh approaches and possibilities.</p></div>
+          <div class="value"><h3>Time management</h3><p>Planning work and staying focused on priorities.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div class="section-kicker">07 / Contact</div>
+          <h2>Have an idea, opportunity, or project in mind?</h2>
+          <p>I’m open to connecting with fellow learners, developers, mentors, and people who enjoy building useful technology.</p>
+          <div class="contact-links">
+            <a class="button primary" href="mailto:kamesuwaran@gmail.com">Email me ↗</a>
+            <a class="button secondary" href="https://linkedin.com/in/kamesuwaran-a-857901433" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="button secondary" href="https://github.com/kamesuwaran" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <aside class="guide-assistant" id="portfolioGuide" aria-label="Portfolio assistant">
+    <div class="guide-panel" role="region" aria-label="Portfolio assistant message">
+      <div class="guide-content">
+        <div class="guide-topline">
+          <span class="guide-status">Kamesuwaran's little guide</span>
+          <button class="guide-close" id="guideMinimize" aria-label="Minimize assistant">×</button>
+        </div>
+        <h3 id="guideTitle">Hey! Welcome 👋</h3>
+        <p class="guide-message" id="guideMessage" aria-live="polite">Hi! I'm your little guide. I'll explain each part of Kamesuwaran's portfolio as you explore.</p>
+        <div class="guide-controls">
+          <button id="guidePrev" type="button" aria-label="Previous section">← Back</button>
+          <span class="guide-step" id="guideStep">WELCOME · 1 / 8</span>
+          <button id="guideNext" type="button">Next →</button>
+        </div>
+        <div class="guide-progress"><span id="guideProgress"></span></div>
+      </div>
+    </div>
+    <div class="guide-character" aria-hidden="true"><img id="guidePose" src="assets/guide-pose-1.png" alt=""></div>
+    <button class="guide-launcher" id="guideRestore" type="button" aria-label="Open portfolio assistant"><img src="assets/guide-pose-1.png" alt=""></button>
+  </aside>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Kamesuwaran A. Built with curiosity.</span>
+    <span>Designed in a minimal, monochrome style.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // The guide follows the section currently being viewed and explains it like a small assistant.
+    const guide = document.getElementById('portfolioGuide');
+    const guideTitle = document.getElementById('guideTitle');
+    const guideMessage = document.getElementById('guideMessage');
+    const guideStep = document.getElementById('guideStep');
+    const guideProgress = document.getElementById('guideProgress');
+    const guidePose = document.getElementById('guidePose');
+    const guideLauncherImage = document.querySelector('.guide-launcher img');
+    const guidePoses = [
+      'assets/guide-pose-1.png', // greeting
+      'assets/guide-pose-2.png', // presenting
+      'assets/guide-pose-3.png', // skills / projects
+      'assets/guide-pose-4.png', // thinking / education
+      'assets/guide-pose-5.png', // playful moment
+      'assets/guide-pose-6.png'  // celebration / contact
+    ];
+    const guideSections = [
+      { id:'home', label:'WELCOME', title:'Hi, I’m your portfolio guide! 👋', message:'Welcome to Kamesuwaran’s portfolio. I’ll walk you through his background, skills, projects, education, and future vision. Use Next or simply scroll — I’ll follow along.' },
+      { id:'about', label:'ABOUT', title:'A little about Kamesuwaran', message:'Kamesuwaran is an Information Technology student at Kamaraj College of Engineering and Technology, interested in AI, computer hardware, architecture, and web development.' },
+      { id:'skills', label:'SKILLS', title:'What he is learning', message:'His current toolkit includes C, beginner-level Python, HTML, Git, and GitHub. He is building strong fundamentals and exploring AI and computer architecture.' },
+      { id:'projects', label:'PROJECTS', title:'Ideas becoming real projects', message:'Here are three projects: SPOTTER explores scam awareness; the Laser Data Transmission prototype demonstrates sending audio using light; and KCET ESTIA is a smart canteen app concept.' },
+      { id:'journey', label:'EDUCATION', title:'The learning journey', message:'He is pursuing a B.Tech in Information Technology, with expected graduation in 2030. His next steps are to deepen his technical skills and gain practical experience.' },
+      { id:'zoin', label:'VISION', title:'Meet the ZOIN vision', message:'ZOIN is Kamesuwaran’s long-term ambition: a technology company built around original products, thoughtful engineering, experimentation, and solving meaningful problems.' },
+      { id:'approach', label:'STRENGTHS', title:'How he approaches challenges', message:'Problem solving, self-learning, creative thinking, and time management guide the way he studies, experiments, and develops projects.' },
+      { id:'contact', label:'CONNECT', title:'Let’s connect!', message:'That’s the tour! You can contact Kamesuwaran by email, connect on LinkedIn, or explore his work on GitHub. Thanks for visiting!' }
+    ];
+    let guideIndex = 0;
+    function showGuide(index, scrollToSection=false) {
+      guideIndex = Math.max(0, Math.min(guideSections.length - 1, index));
+      const item = guideSections[guideIndex];
+      guideTitle.textContent = item.title;
+      const pose = guidePoses[Math.min(guideIndex, guidePoses.length - 1)];
+      guidePose.style.opacity = '0';
+      window.setTimeout(() => {
+        guidePose.src = pose;
+        guideLauncherImage.src = pose;
+        guidePose.style.opacity = '1';
+      }, 120);
+      guideMessage.textContent = item.message;
+      guideStep.textContent = `${item.label} · ${guideIndex + 1} / ${guideSections.length}`;
+      guideProgress.style.width = `${((guideIndex + 1) / guideSections.length) * 100}%`;
+      document.getElementById('guidePrev').disabled = guideIndex === 0;
+      document.getElementById('guidePrev').style.opacity = guideIndex === 0 ? '.4' : '1';
+      document.getElementById('guideNext').textContent = guideIndex === guideSections.length - 1 ? 'Top ↑' : 'Next →';
+      if (scrollToSection) document.getElementById(item.id)?.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.getElementById('guidePrev').addEventListener('click', () => showGuide(guideIndex - 1, true));
+    document.getElementById('guideNext').addEventListener('click', () => {
+      if (guideIndex === guideSections.length - 1) showGuide(0, true);
+      else showGuide(guideIndex + 1, true);
+    });
+    document.getElementById('guideMinimize').addEventListener('click', () => guide.classList.add('minimized'));
+    document.getElementById('guideRestore').addEventListener('click', () => guide.classList.remove('minimized'));
+    const guideObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) {
+        const idx = guideSections.findIndex(item => item.id === visible.target.id);
+        if (idx >= 0) showGuide(idx, false);
+      }
+    }, { rootMargin:'-28% 0px -52% 0px', threshold:[0,.1,.25,.5] });
+    guideSections.forEach(item => { const el=document.getElementById(item.id); if(el) guideObserver.observe(el); });
+    showGuide(0, false);
+
+  </script>
+</body>
+</html>
